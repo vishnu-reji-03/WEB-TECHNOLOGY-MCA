@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Monthly Calendar</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            width: 400px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+        }
+
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        td {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Monthly Calendar</h2>
+
+    <label>Year:</label>
+    <input type="number" id="year" placeholder="Enter year">
+
+    <br>
+
+    <label>Month:</label>
+    <input type="number" id="month" min="1" max="12"
+           placeholder="1-12">
+
+    <br>
+
+    <button onclick="generateCalendar()">
+        Generate Calendar
+    </button>
+
+    <button onclick="resetCalendar()">
+        Reset
+    </button>
+
+    <div id="calendar"></div>
+
+</div>
+
+<script>
+
+function generateCalendar() {
+
+    let year = parseInt(document.getElementById("year").value);
+    let month = parseInt(document.getElementById("month").value);
+
+    if (!year || !month || month < 1 || month > 12) {
+        alert("Please enter a valid year and month.");
+        return;
+    }
+
+    // Get starting day of the month
+    let firstDay = new Date(year, month - 1, 1).getDay();
+
+    // Get number of days in the month
+    let daysInMonth = new Date(year, month, 0).getDate();
+
+    let calendar = "<h3>" + new Date(year, month - 1)
+                    .toLocaleString('default', {month: 'long'})
+                    + " " + year + "</h3>";
+
+    calendar += "<table>";
+
+    // Display weekdays
+    calendar += "<tr>";
+
+    let days = ["Sun", "Mon", "Tue", "Wed",
+                "Thu", "Fri", "Sat"];
+
+    for (let day of days) {
+        calendar += "<th>" + day + "</th>";
+    }
+
+    calendar += "</tr><tr>";
+
+    // Add empty cells before first date
+    for (let i = 0; i < firstDay; i++) {
+        calendar += "<td></td>";
+    }
+
+    // Display dates
+    for (let date = 1; date <= daysInMonth; date++) {
+
+        calendar += "<td>" + date + "</td>";
+
+        if ((firstDay + date) % 7 == 0) {
+            calendar += "</tr><tr>";
+        }
+    }
+
+    calendar += "</tr></table>";
+
+    document.getElementById("calendar").innerHTML = calendar;
+}
+
+
+// Reset function
+function resetCalendar() {
+
+    document.getElementById("year").value = "";
+    document.getElementById("month").value = "";
+    document.getElementById("calendar").innerHTML = "";
+
+}
+
+</script>
+
+</body>
+</html>
